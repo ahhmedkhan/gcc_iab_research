@@ -1,0 +1,337 @@
+# What the IAB Market Means for GCC Defenders
+## A review of public reporting on access brokers, Gulf exposure and defensive priorities
+
+**Publication date:** 6 December 2026
+**Researcher:** [@ahhmedkhan](https://github.com/ahhmedkhan)  
+**Research period:** 2025–H1 2026  
+**Geographic focus:** GCC states; selected wider-Gulf context is explicitly identified  
+**Assessment type:** Open-source threat intelligence (OSINT)  
+**Version:** 0.1 — initial public-source assessment
+
+---
+
+## 1. Executive summary
+
+Initial Access Brokers (IABs) are cybercriminal intermediaries that obtain unauthorised access to organisations and sell or otherwise transfer that access to other threat actors. Their role can separate the initial compromise from later activity such as data theft, extortion or ransomware deployment. This specialisation can reduce the effort required by downstream operators and make the intrusion chain harder for defenders to understand as one continuous operation.
+
+Public reporting published during 2025 and 2026 indicates that the IAB market continues to rely on familiar enterprise exposure points, particularly remote-access services and compromised identities. Rapid7's analysis of five cybercrime forums covering 2025 identified Remote Desktop Protocol (RDP), virtual private network (VPN) access and RDWeb among the most frequently advertised access types. The data is global and forum-derived; it should not be interpreted as a measure of GCC-specific activity.
+
+Regional reporting adds context. Positive Technologies' report on cyberthreats to the Gulf states in the first half of 2026 describes dark-web advertisements claiming root-level remote-code-execution and shell access to a Linux host belonging to a Saudi ministry, and super-administrator access to an industrial SCADA system associated with an Iranian organisation. These examples indicate that access-related claims involving Gulf entities appear in the underground ecosystem. However, an advertisement is not independent proof that the seller possessed valid access, that the named victim was accurately identified, or that a subsequent intrusion occurred.
+
+The public evidence supports a cautious defensive conclusion: organisations in the GCC should treat remote-access infrastructure, identity systems, exposed edge devices and third-party access paths as priority control areas. They should also avoid relying solely on public forum monitoring. ZeroFox reported a decline in observed public access listings between Q1 2025 and Q1 2026, while assessing that law-enforcement pressure and migration to private channels may have reduced public visibility. The observed decline is therefore not evidence, by itself, that the underlying threat has diminished.
+
+### Key judgements
+
+| ID | Analytic judgement | Confidence |
+|---|---|---|
+| J1 | IABs remain an enabling part of the wider cybercrime ecosystem by separating access acquisition from downstream exploitation. | High |
+| J2 | Remote-access services and compromised credentials are recurring access categories in publicly reported IAB activity. | High |
+| J3 | Public reporting contains examples of IAB-style access-sale claims associated with Gulf entities, but the claims should not be treated as confirmed compromises without independent corroboration. | High |
+| J4 | Public marketplace data provides an incomplete view of IAB activity because private channels, closed communities and law-enforcement disruption affect observability. | Moderate–High |
+| J5 | Identity security, remote-access hardening, perimeter vulnerability management and early detection are defensible priorities for GCC organisations. | High |
+
+**Confidence definitions:** High = multiple credible sources or direct, clearly scoped source reporting support the judgement; Moderate = credible evidence exists but is incomplete, indirect or dependent on a single source; Low = limited or ambiguous evidence.
+
+---
+
+## 2. Scope and terminology
+
+### 2.1 Geographic scope
+
+The primary focus is the six GCC member states:
+
+- Bahrain
+- Kuwait
+- Oman
+- Qatar
+- Saudi Arabia
+- United Arab Emirates
+
+Some cited regional research uses the broader term *Gulf states* and includes Iran and Iraq. Where that broader geographic scope is used, it is identified as such and is not silently treated as GCC-only evidence.
+
+### 2.2 Time scope
+
+The assessment prioritises public reporting covering 2025 and the first half of 2026. Publication dates and observation periods are distinguished. The research is not a live census of underground activity as of the publication date.
+
+### 2.3 Definition
+
+An IAB is an actor or service that obtains unauthorised access to systems, networks or accounts and makes that access available to another actor. The transfer may occur through a public forum, a private channel, a broker relationship or another criminal marketplace.
+
+An IAB should not automatically be equated with:
+- the actor that ultimately deploys ransomware;
+- the operator of a leak site;
+- the author of the malware used after access is sold; or
+- the threat actor responsible for every later action in the victim environment.
+
+Attribution requires evidence linking the distinct stages and actors.
+
+---
+
+## 3. IAB operating model
+
+Public reporting describes a repeatable, service-based model:
+
+1. **Acquire access:** obtain credentials, exploit exposed systems, abuse remote-access services, or leverage other compromised assets.
+2. **Validate and characterise:** determine what access appears to provide, what privileges are available, and whether the access is sufficiently reliable to offer.
+3. **Advertise or broker:** offer access through a forum, marketplace, private channel or trusted intermediary.
+4. **Transfer access:** provide credentials, a session, a foothold or another access mechanism to a buyer.
+5. **Downstream exploitation:** the buyer may conduct reconnaissance, privilege escalation, lateral movement, data theft, extortion or ransomware deployment.
+
+This is a general operating model, not a claim that every broker follows every stage or that every sale leads to a successful intrusion.
+
+### Why the division of labour matters
+
+The IAB and the downstream operator may be different actors. This can complicate incident reconstruction: the initial access activity may precede the visible ransomware or data-theft event, and the organisation may encounter different tooling, infrastructure and operational patterns at each stage.
+
+Defenders should therefore investigate suspicious access as a potential security incident even when there is no immediate evidence of ransomware deployment.
+
+---
+
+## 4. What public market reporting shows
+
+### 4.1 Commonly advertised access types
+
+Rapid7's March 2026 analysis examined activity across five cybercrime forums during 2025: Exploit, XSS, BreachForums, DarkForums and RAMP. It identified the following leading access categories in the observed dataset:
+
+| Advertised access type | Share of observed offers |
+|---|---:|
+| RDP | 21.2% |
+| VPN | 12.8% |
+| RDWeb | 11.2% |
+
+Rapid7 also found that Domain User and Domain Admin were the most frequently advertised privilege levels in its dataset, at 42.9% and 32.1% respectively.
+
+**Interpretation:** The figures reinforce the defensive importance of remote access and identity controls. They do not show the proportion of all intrusions that use these methods, and they do not establish that the same distribution applies to GCC victims. They represent offers observed by Rapid7 in selected forums and within its research methodology.
+
+### 4.2 Market visibility and private channels
+
+ZeroFox's 26 May 2026 report stated that it observed approximately 370 network-access listings in Q1 2026, compared with approximately 620 in Q1 2025. ZeroFox assessed that the decline likely reflected structural changes, including law-enforcement disruption and movement toward private channels, rather than necessarily indicating a comparable reduction in underlying access-broker activity.
+
+ZeroFox also described an increase in listings referencing encrypted or private messaging tools between 2023 and 2025.
+
+**Interpretation:** Public forum counts should be treated as a visibility measure, not a complete measure of the market. A fall in public listings may reflect changes in collection coverage, forum availability, broker tradecraft or channel selection. It cannot independently establish that fewer organisations are being compromised.
+
+### 4.3 What the global figures do—and do not—tell us about the GCC
+
+The Rapid7 and ZeroFox datasets provide useful context about the global IAB operating environment. They do not, on their own, provide a GCC-specific prevalence estimate. This report uses them to identify recurring market mechanisms and defensive implications, not to claim that a particular percentage of GCC access sales involves RDP, VPN or RDWeb.
+
+---
+
+## 5. GCC and wider-Gulf context
+
+### 5.1 Regional threat environment
+
+Positive Technologies' *Cyberthreats to the Gulf states in H1 2026* covers Bahrain, Iraq, Iran, Kuwait, Oman, Qatar, Saudi Arabia and the UAE. The report describes the use of OSINT and dark-web information, including six underground forums and more than 20 Telegram channels, alongside aggregators tracking defacements, malware operations and DDoS activity.
+
+The report states that vulnerability exploitation accounted for 38% of the cyberattacks in its dataset, malware deployment for 31%, and social engineering for 27%. These figures describe the report's broader Gulf cyberattack dataset; they are **not IAB-specific statistics** and should not be read as a GCC-only IAB breakdown.
+
+### 5.2 Reported access-sale claims involving Gulf entities
+
+One example in the report is a dark-web listing offering super-administrator access to a SCADA system associated with a major Iranian industrial and construction company. The asking price was stated as 2 BTC.
+
+This is relevant to the wider Gulf threat picture because it shows that sellers may advertise access to industrial environments, not just ordinary corporate networks. It is still a marketplace claim. The listing alone does not prove that the seller had working access, that the system was correctly identified, or that a buyer used it.
+
+**Analytic treatment:** I treat this as a *reported marketplace claim*, not a confirmed compromise. The example concerns Iran, which is included in the source's wider Gulf coverage but is not a GCC member state.
+
+### 5.3 Sector implications
+
+Regional reporting identifies government and industrial organisations among the affected sectors in the wider Gulf threat landscape. Separately, global IAB research identifies government, retail and IT among sectors represented in observed access listings.
+
+These datasets have different scopes and methodologies. They should not be merged into a single GCC IAB sector ranking.
+
+The overlap nevertheless supports several defensive questions for GCC organisations:
+
+- Are remote-access pathways into government-facing, industrial or business-critical environments strongly authenticated?
+- Can an identity compromise in a supplier or managed service provider create downstream access?
+- Are administrative interfaces exposed to the internet?
+- Are IT and OT networks segmented, with tightly controlled remote maintenance pathways?
+- Can the organisation detect suspicious use of valid credentials before the access is transferred or monetised?
+
+---
+
+## 6. Access methods and defensive exposure
+
+The following methods are discussed in public IAB reporting. The ATT&CK mappings are behavioural references, not attribution to a specific Gulf incident.
+
+| Access pattern | Relevant ATT&CK technique | Defensive concern |
+|---|---|---|
+| Exploitation of internet-facing applications or appliances | T1190 — Exploit Public-Facing Application | Unpatched VPN gateways, web applications and edge devices |
+| Use of stolen or compromised credentials | T1078 — Valid Accounts | Legitimate authentication can conceal unauthorised access |
+| Abuse of externally accessible remote services | T1133 — External Remote Services | VPN, remote desktop and other remote-access pathways |
+| Phishing to obtain credentials or establish a foothold | T1566 — Phishing | Credential theft and session compromise |
+| Use of PowerShell after access | T1059.001 — PowerShell | Suspicious scripting activity and post-compromise execution |
+
+ATT&CK references:
+- https://attack.mitre.org/techniques/T1190/
+- https://attack.mitre.org/techniques/T1078/
+- https://attack.mitre.org/techniques/T1133/
+- https://attack.mitre.org/techniques/T1566/
+- https://attack.mitre.org/techniques/T1059/001/
+
+### 6.1 Identity and authentication
+
+Recommended defensive actions:
+- Enforce phishing-resistant MFA for remote access and privileged accounts where supported.
+- Remove legacy and unused accounts, credentials and remote-access permissions.
+- Review anomalous authentication involving unfamiliar devices, unusual geographies, atypical hours or impossible travel signals.
+- Monitor repeated authentication failures followed by a successful login.
+- Revoke sessions and rotate credentials when compromise is suspected; do not rely on password changes alone if session tokens may be exposed.
+- Apply conditional access and least privilege to remote-access pathways.
+
+### 6.2 Remote-access and perimeter security
+
+Recommended defensive actions:
+- Maintain an accurate inventory of internet-facing VPN, RDP, RDWeb and administrative services.
+- Remove direct internet exposure where it is not operationally necessary.
+- Restrict remote access through approved gateways and trusted access paths.
+- Prioritise remediation of actively exploited vulnerabilities affecting edge devices.
+- Monitor configuration changes, new remote-access accounts, unusual session creation and unexpected administrative access.
+- Review third-party and supplier remote-access arrangements.
+
+### 6.3 Endpoint and identity telemetry
+
+Correlate, rather than examine in isolation:
+- identity-provider sign-in logs;
+- VPN and remote-access gateway logs;
+- Windows authentication events;
+- endpoint process and network telemetry;
+- privileged group membership changes;
+- new services, scheduled tasks and persistence-related events;
+- firewall and DNS telemetry.
+
+A successful login is not inherently malicious. Analysts should assess the account, device, source network, timing, authentication method, subsequent activity and whether the activity matches the user's established pattern.
+
+### 6.4 IT/OT and critical infrastructure
+
+For industrial and critical-infrastructure environments:
+- separate enterprise IT from OT and control networks;
+- restrict vendor and engineer remote access to approved, time-bound pathways;
+- require strong authentication and session accountability;
+- monitor remote administration and changes to engineering workstations;
+- maintain tested recovery procedures and offline or otherwise protected backups;
+- validate that asset inventories include edge devices and remote maintenance systems.
+
+---
+
+## 7. Detection and hunting hypotheses
+
+The following are **defensive hypotheses** for an organisation to validate against its own telemetry. They are not indicators of compromise and are not claims that these behaviours were observed in the cited Gulf listings.
+
+| Hypothesis | Telemetry to review | Analyst questions |
+|---|---|---|
+| A compromised account is being used to access remote services | VPN, identity provider, Windows logon events | Is the device, source, time and authentication pattern consistent with the user? |
+| A newly exploited edge device is being used as an entry point | VPN/firewall logs, appliance audit logs, vulnerability data | Was there suspicious access or a configuration change near a relevant vulnerability disclosure? |
+| An account is being prepared for resale or downstream use | Identity logs, endpoint events, AD changes | Were there unusual privilege changes, new accounts or remote sessions? |
+| A third-party account provides an unexpected path into the environment | Supplier access logs, VPN, PAM records | Is the supplier relationship current, approved and limited to the required systems? |
+| An initial foothold is followed by reconnaissance | EDR, PowerShell, process and network telemetry | Are discovery commands or unusual administrative tools appearing after anomalous access? |
+
+### Suggested Splunk investigation starting points
+
+These are generic query patterns. Field names vary by data source and CIM mapping; validate them in the local environment before use.
+
+**1. Repeated failed logons followed by a success (Windows Security Event ID 4624/4625)**
+
+```spl
+index=windows (EventCode=4624 OR EventCode=4625)
+| stats
+    count(eval(EventCode=4625)) as failed_logons
+    count(eval(EventCode=4624)) as successful_logons
+    values(src_ip) as source_ips
+    min(_time) as first_seen
+    max(_time) as last_seen
+    by user
+| where failed_logons >= 5 AND successful_logons >= 1
+```
+
+This is a triage lead, not a standalone maliciousness verdict. Correlate by source IP, host, logon type and time window; the example aggregation is intentionally simple and should be refined for production.
+
+**2. Remote interactive logons for review**
+
+```spl
+index=windows EventCode=4624 Logon_Type=10
+| stats count values(ComputerName) as endpoints
+    values(src_ip) as source_ips
+    by user
+| sort - count
+```
+
+Confirm the actual field names and normal remote-administration patterns in your environment.
+
+**3. PowerShell execution review**
+
+```spl
+index=windows (EventCode=4104 OR EventCode=4688)
+| search (Process_Command_Line="*powershell*" OR ScriptBlockText="*")
+| table _time ComputerName user EventCode Process_Command_Line ScriptBlockText
+| sort - _time
+```
+
+This broad query is intended for exploration and requires tuning to avoid excessive noise. Do not treat PowerShell use alone as evidence of compromise.
+
+---
+
+## 8. Intelligence gaps and collection priorities
+
+The available public evidence is not sufficient to establish:
+- the total number of IAB listings involving GCC organisations;
+- the proportion of advertised access that is valid;
+- the rate at which advertised access results in successful downstream intrusions;
+- a reliable country-by-country or sector-by-sector GCC IAB ranking;
+- the extent of private-channel activity not visible to public reporting;
+- direct attribution of a specific Gulf access listing to a named ransomware affiliate or APT group.
+
+Future research should prioritise:
+1. time-bounded collection of public reporting with consistent inclusion criteria;
+2. corroboration of victim and access claims through independent sources;
+3. clear separation of GCC states from wider Middle East or Gulf datasets;
+4. tracking of access type, privilege claims, sector and country only where source evidence supports those fields;
+5. comparison of public-market observations with incident-response reporting, while accounting for differing collection methods.
+
+---
+
+## 9. Conclusion
+
+The public evidence reviewed here supports treating the IAB ecosystem as a relevant component of the threat environment facing GCC organisations, but it does not support a precise estimate of IAB activity across the region.
+
+Global forum research identifies recurring demand for remote-access and identity-based entry points. Regional threat reporting documents marketplace claims involving access to government and industrial environments in the wider Gulf. At the same time, public listings provide an incomplete view of a market that may increasingly rely on private channels.
+
+For defenders, the practical response is to reduce the value and usability of compromised access: strengthen identity controls, minimise exposed remote services, remediate vulnerable edge infrastructure, constrain privileged access, segment critical environments and correlate identity, network and endpoint telemetry.
+
+The most important analytic distinction is between **an access claim, a validated compromise and a confirmed downstream intrusion**. Treating these as separate evidentiary states is essential to reliable threat intelligence.
+
+---
+
+## 10. Sources
+
+1. Rapid7, **Initial Access Brokers Have Shifted to High-Value Targets and Premium Pricing**, 31 March 2026.  
+   https://www.rapid7.com/blog/post/tr-initial-access-broker-shift-high-value-targets-premium-pricing/  
+   Global forum analysis of 2025 listings across five forums. Used for global access-type and privilege-level observations.
+
+2. ZeroFox Intelligence, **The Role of Initial Access Brokers in Ransomware Operations**, 26 May 2026.  
+   https://www.zerofox.com/intelligence/the-role-of-initial-access-brokers-in-ransomware-operations/  
+   Used for IAB operating model, observed public listing counts, visibility caveats and defensive considerations. ZeroFox explicitly notes that some intelligence cannot always be independently verified.
+
+3. Positive Technologies, **Cyberthreats to the Gulf states in H1 2026**, 16 September 2026.  
+   https://positechglobal.com/en/research/analytics/cyberthreats-to-the-gulf-states-in-h1-2026/  
+   Used for regional context and examples of access-sale advertisements. Scope includes Bahrain, Iraq, Iran, Kuwait, Oman, Qatar, Saudi Arabia and the UAE; it is not GCC-only.
+
+4. MITRE ATT&CK, **T1190 — Exploit Public-Facing Application**.  
+   https://attack.mitre.org/techniques/T1190/
+
+5. MITRE ATT&CK, **T1078 — Valid Accounts**.  
+   https://attack.mitre.org/techniques/T1078/
+
+6. MITRE ATT&CK, **T1133 — External Remote Services**.  
+   https://attack.mitre.org/techniques/T1133/
+
+7. MITRE ATT&CK, **T1566 — Phishing**.  
+   https://attack.mitre.org/techniques/T1566/
+
+8. MITRE ATT&CK, **T1059.001 — PowerShell**.  
+   https://attack.mitre.org/techniques/T1059/001/
+
+---
+
+## Disclaimer
+
+This document is an independent educational OSINT assessment. It is not an endorsement of, or affiliation with, any vendor cited. All third-party findings remain attributed to their original publishers. Marketplace advertisements are treated as unverified claims unless corroborated by independent evidence. No access to victim systems or private criminal infrastructure was attempted. The report should not be used as the sole basis for operational, legal or risk decisions.
