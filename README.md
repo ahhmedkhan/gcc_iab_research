@@ -1,10 +1,8 @@
 # GCC IAB Research
 
-A look at the Initial Access Broker (IAB) market and what it could mean for organisations in the Gulf.
+An independent OSINT assessment of Initial Access Broker (IAB) activity and its implications for organisations across the Gulf Cooperation Council (GCC).
 
-I started this project to understand how initial access is being obtained and sold, what public reporting tells us about activity affecting the wider Gulf, and which parts of an organisation's security posture deserve closer attention.
-
-The research brings together public reporting from security vendors and regional threat research. It focuses on the evidence that is available, while being careful not to treat an underground forum advertisement as proof of a successful breach.
+This research examines publicly reported underground marketplace activity, access-sale claims involving Gulf entities, the credibility of available sources, and the potential defensive implications for organisations in the region.
 
 ## What stood out
 
