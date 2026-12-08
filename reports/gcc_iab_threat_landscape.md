@@ -3,7 +3,7 @@
 
 **Publication date:** 6 December 2026
 **Researcher:** [@ahhmedkhan](https://github.com/ahhmedkhan)  
-**Research period:** 2025–H1 2026  
+**Research period:** 2025–November 2026  
 **Geographic focus:** GCC states; selected wider-Gulf context is explicitly identified  
 **Assessment type:** Open-source threat intelligence (OSINT)  
 **Version:** 0.1 — initial public-source assessment
@@ -51,7 +51,9 @@ Some cited regional research uses the broader term *Gulf states* and includes Ir
 
 ### 2.2 Time scope
 
-The assessment prioritises public reporting covering 2025 and the first half of 2026. Publication dates and observation periods are distinguished. The research is not a live census of underground activity as of the publication date.
+This assessment draws on publicly available reporting and research published between 2025 and November 2026. The core IAB market analysis focuses primarily on activity reported during 2025 and the first half of 2026. Later publications are included as supplementary evidence to provide more recent market and regional context.
+
+Publication dates and the periods covered by individual sources are kept separate throughout the report. The inclusion of a later publication does not mean that its findings cover the entire research period or that its claims have been independently verified.
 
 ### 2.3 Definition
 
@@ -91,7 +93,7 @@ Defenders should therefore investigate suspicious access as a potential security
 
 ### 4.1 Commonly advertised access types
 
-Rapid7's March 2026 analysis examined activity across five cybercrime forums during 2025: Exploit, XSS, BreachForums, DarkForums and RAMP. It identified the following leading access categories in the observed dataset:
+Rapid7's March 2026 analysis examined listings from H2 2025 across five cybercrime forums: Exploit, XSS, BreachForums, DarkForums and RAMP.
 
 | Advertised access type | Share of observed offers |
 |---|---:|
@@ -111,7 +113,31 @@ ZeroFox also described an increase in listings referencing encrypted or private 
 
 **Interpretation:** Public forum counts should be treated as a visibility measure, not a complete measure of the market. A fall in public listings may reflect changes in collection coverage, forum availability, broker tradecraft or channel selection. It cannot independently establish that fewer organisations are being compromised.
 
-### 4.3 What the global figures do—and do not—tell us about the GCC
+**4.3 2026 Initial Access Market Developments**
+
+More recent reporting provides additional context on how initial-access activity was advertised during 2026.
+
+In its report published on 30 October 2026, Brandefense analysed posts labelled as Initial Access Selling between 1 January and 27 October 2026. The dataset contained 166,612 labelled posts. However, this figure should not be interpreted as the number of genuine access offers.
+
+Brandefense found that the daily volume of labelled posts increased approximately 4.3 times on 12 September. Its review of sampled posts found that only 4.9% of posts from 12 September to 27 October were access offers, compared with 38.2% from January to August. After accounting for repeated advertisements, the researchers found no detectable increase in the daily volume of distinct access-offer posts.
+
+The report also identified 120 unique corporate network access offers through a targeted review of candidate posts. These included claims involving administrative or privileged access. The offers were not independently validated as working access.
+
+Regional context
+
+Brandefense's UAE Cyber Threat Landscape Report, published on 21 November 2026, examined underground activity and exposure associated with 250 selected UAE organisations. It reported that 109 organisations had at least one credential listed for sale at the time of its check.
+
+This is relevant to the initial-access threat landscape because exposed credentials can provide opportunities for account compromise and further intrusion. However, a credential listing does not establish that the credentials remain valid, that an account was compromised, or that the listing was associated with an Initial Access Broker.
+
+Assessment
+
+These findings highlight an important distinction for intelligence analysts: underground activity labels, advertised access offers, exposed credentials and confirmed compromises are different evidence categories.
+
+Counting posts without examining their contents can produce misleading conclusions about market activity. Likewise, a seller's claim of privileged access should not be treated as proof of successful access without independent corroboration.
+
+For GCC defenders, the practical value lies in validating relevant exposure claims, identifying affected identities and external services, and correlating credible findings with available defensive telemetry.
+
+### 4.4 What the global figures do—and do not—tell us about the GCC
 
 The Rapid7 and ZeroFox datasets provide useful context about the global IAB operating environment. They do not, on their own, provide a GCC-specific prevalence estimate. This report uses them to identify recurring market mechanisms and defensive implications, not to claim that a particular percentage of GCC access sales involves RDP, VPN or RDWeb.
 
