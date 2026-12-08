@@ -128,7 +128,7 @@ In its report published on 30 October 2026, Brandefense analysed posts labelled 
 
 Brandefense found that the daily volume of labelled posts increased approximately 4.3 times on 12 September. Its review of sampled posts found that only 4.9% of posts from 12 September to 27 October were access offers, compared with 38.2% from January to August. After accounting for repeated advertisements, the researchers found no detectable increase in the daily volume of distinct access-offer posts.
 
-The report also identified 120 unique corporate network access offers through a targeted review of candidate posts. These included claims involving administrative or privileged access. The offers were not independently validated as working access.
+In a separate follow-up article published on 9 November 2026, Brandefense reported a full-text review of 120 corporate network access listings. These included claims involving administrative or privileged access. The listings were not independently validated as working access (S11).
 
 #### Regional context
 
@@ -448,25 +448,31 @@ The most important analytic distinction is between **an access claim, a validate
    https://brandefense.io/cybercrime-report-2026/initial-access/report/
    Analysis of posts labelled *Initial Access Selling*, 1 January – 27 October 2026. Used for the distinction between labelled posts and genuine access offers. Single-source findings.
 
-5. 5. Brandefense (Odin by Brandefense), **United Arab Emirates Cyber Threat Landscape Report 2026**, 21 November 2026.
-   https://brandefense.io/odin-research/country-reports/united-arab-emirates-2026/
-   Used for credential-exposure context across 250 selected UAE organisations. A credential listing does not establish validity or IAB involvement.
+5. Brandefense Research Team, **Corporate network access listings 2026**, 9 November 2026.  
+   https://brandefense.io/blog/corporate-network-access-listings-2026/  
+   Used for the review of 120 corporate network access listings. Seller claims were not independently validated as working access.
 
-6. Caltagirone, S., Pendergast, A. and Betz, C., **The Diamond Model of Intrusion Analysis**, 2013.
+6. Brandefense Research Team, **Access sales spike, September 2026**, 9 November 2026.  
+   https://brandefense.io/blog/access-sales-spike-september-2026/  
+   Used to distinguish the increase in labelled posts from the number of de-duplicated access offers.
+
+7. Caltagirone, S., Pendergast, A. and Betz, C., **The Diamond Model of Intrusion Analysis**, 2013.  
+   https://www.activeresponse.org/wp-content/uploads/2013/07/diamond.pdf  
    Used as an organising framework in Section 8.4.
 
-7. Heuer, R. J., **Psychology of Intelligence Analysis**, Center for the Study of Intelligence, CIA, 1999.
+8. Heuer, R. J., **Psychology of Intelligence Analysis**, Center for the Study of Intelligence, CIA, 1999.  
+   https://www.cia.gov/resources/csi/static/Pyschology-of-Intelligence-Analysis.pdf  
    Source of Analysis of Competing Hypotheses (ACH), used in Section 8.4.
+   
+9. MITRE ATT&CK, **T1190: Exploit Public-Facing Application**. https://attack.mitre.org/techniques/T1190/
 
-8. MITRE ATT&CK, **T1190: Exploit Public-Facing Application**. https://attack.mitre.org/techniques/T1190/
+10. MITRE ATT&CK, **T1078: Valid Accounts**. https://attack.mitre.org/techniques/T1078/
 
-9. MITRE ATT&CK, **T1078: Valid Accounts**. https://attack.mitre.org/techniques/T1078/
+11. MITRE ATT&CK, **T1133: External Remote Services**. https://attack.mitre.org/techniques/T1133/
 
-10. MITRE ATT&CK, **T1133: External Remote Services**. https://attack.mitre.org/techniques/T1133/
+12. MITRE ATT&CK, **T1566: Phishing**. https://attack.mitre.org/techniques/T1566/
 
-11. MITRE ATT&CK, **T1566: Phishing**. https://attack.mitre.org/techniques/T1566/
-
-12. MITRE ATT&CK, **T1059.001: PowerShell**. https://attack.mitre.org/techniques/T1059/001/
+13. MITRE ATT&CK, **T1059.001: PowerShell**. https://attack.mitre.org/techniques/T1059/001/
 
 ---
 
